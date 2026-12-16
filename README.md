@@ -1,6 +1,6 @@
-# SAP BDC People 360 — Public (anonymous) build
+# SAP BDC People — Public (anonymous) build
 
-A static, no-login public build of the SAP BDC People 360 dashboard, deployed to
+A static, no-login public build of the SAP BDC People dashboard, deployed to
 GitHub Pages. Dashboards render from a **point-in-time data snapshot** (no Snowflake
 connection, no credentials in the browser). The site opens on the Executive Dashboard,
 second in the menu beneath Ask Cortex.
@@ -9,7 +9,7 @@ second in the menu beneath Ask Cortex.
 
 - **Dashboards:** built with `VITE_STATIC=1`. The client reads pre-baked JSON in
   `public/data/*.json` instead of a live `/api`.
-- **Filter combinations:** People 360 filters on **departments (12)** and
+- **Filter combinations:** People filters on **departments (12)** and
   **companies (3)**. A full power set is infeasible, so the snapshot bakes companies
   as a full power set × departments as {all + each single department} (104 combos).
   Company filtering is always exact; single-department and all-department views are
@@ -39,6 +39,6 @@ python3 -m http.server -d dist    # preview
 ## Deploy
 
 Push to `main` → `.github/workflows/deploy.yml` builds with
-`BASE_PATH=/people-360-public/` and publishes `dist/` to GitHub Pages.
+`BASE_PATH=/sap-bdc-people-public/` and publishes `dist/` to GitHub Pages.
 
 No secrets are stored in this repo. It contains only synthetic SAP demo data.
